@@ -1,55 +1,66 @@
-# Mesada semanal no Home Assistant
+# Weekly Allowance for Home Assistant
 
-Controle de mesada por tarefas, compartilhado entre os pais pelo app do HA.
+A custom integration to pay a kid's weekly allowance based on daily tasks, shared between parents through the Home Assistant app. Installable through HACS.
 
-## Como funciona
+## How it works
 
-* Valor cheio da semana (ex.: R$20) se todas as tarefas forem feitas.
-* Cada tarefa feita vale igual: `valor = valor_cheio × feitas / possíveis`, arredondado **para cima em R$0,50**.
-* Todo dia às 00:05 as tarefas que valem naquele dia são copiadas do cadastro para a lista da semana (ex.: `Sex 12/12: Arrumar a cama`). Dá para marcar dias anteriores.
-* No dia e hora do fechamento, os celulares recebem o resumo com os botões **Pago** (registra e zera a semana) e **Revisar** (abre o painel para corrigir).
-* Tudo é configurável pela UI: tarefas, dias de cada tarefa, valor, dia e hora do fechamento, lembrete e quem recebe notificação.
+* The full weekly amount (for example R$20) is paid when every task is done.
+* Each completed task is worth the same: `amount = full_amount × done / possible`, always **rounded up to the next 0.50**.
+* Every day at 00:05 the tasks that apply to that day go into the child's **Week** to do list (for example `Fri 12/12: Make the bed`). Past days can still be checked off.
+* On the closing day and time, the selected phones get a summary with two buttons: **Paid** (records the payment and clears the week) and **Review** (opens the week list so you can fix things first).
+* Everything is configured from the UI: tasks and their days, full amount, closing day and time, daily reminder and who gets notified.
+* One integration entry per child, so more kids are supported.
 
-## Instalação
+Item names and notifications follow the Home Assistant language (Portuguese or English).
 
-1. **Criar as listas** em Configurações > Dispositivos e serviços > Adicionar integração > *Local To do*, uma por vez, com estes nomes exatos:
-   * `Mesada tarefas`
-   * `Mesada semana`
-   * `Mesada historico` (sem acento, para gerar `todo.mesada_historico`)
-2. **Habilitar packages** no `configuration.yaml`, se ainda não estiver:
-   ```yaml
-   homeassistant:
-     packages: !include_dir_named packages
-   ```
-3. **Copiar** `packages/mesada.yaml` para a pasta `packages/` do HA.
-4. Ferramentas de desenvolvedor > Verificar configuração, depois **reiniciar**.
-5. **Criar o painel**: Configurações > Painéis > Adicionar painel > Novo painel do zero, URL `mesada`. Editar > Editor de configuração bruta > colar `dashboard/mesada.yaml`.
-6. **Configurar** na aba *Configurar* do painel:
-   * Valor da semana: `20`
-   * Dia e hora do fechamento
-   * Notificar: `notify.mobile_app_celular_1,notify.mobile_app_celular_2` (nomes em Ferramentas de desenvolvedor > Ações, buscando `notify.mobile_app`)
-   * Lembrete: ligar e escolher a hora, se quiser
-7. **Cadastrar as tarefas** e tocar em *Gerar tarefas de hoje*.
+## Installation
 
-## Cadastro de tarefas
+### HACS
 
-| Nome (item) | Descrição | Vale em |
-|---|---|---|
-| Arrumar a cama | *(vazio)* | todos os dias |
-| Lição de casa | `seg,ter,qua,qui,sex` | dias de semana |
-| Ajudar na louça | `sab,dom` | fim de semana |
+1. HACS > three dots menu > Custom repositories.
+2. Repository: `https://github.com/dfelizetti/ha-weekly-allowance`, type **Integration**.
+3. Search for *Weekly Allowance*, download it and restart Home Assistant.
 
-Marcar uma tarefa como concluída no cadastro pausa a tarefa. Tarefa nova ou editada vale a partir do dia seguinte (ou na hora, pelo botão *Gerar tarefas de hoje*).
+### Manual
 
-## Comportamentos importantes
+Copy `custom_components/weekly_allowance` into the `custom_components` folder of your Home Assistant config and restart.
 
-* **Só zera depois do Pago.** Se ninguém tocar em Pago, a semana segue acumulando até alguém fechar (pela notificação ou pelo botão no painel).
-* **Fechou atrasado?** O cálculo usa tudo que está na lista da semana. O valor nunca passa do valor cheio.
-* **Os dois tocaram em Pago?** O segundo toque não faz nada: a lista já está vazia.
-* **HA desligado à meia noite?** As tarefas do dia são geradas quando ele liga de novo, sem duplicar.
-* **Os valores dos helpers** (valor, dia, hora, notificar) começam vazios ou no mínimo depois da instalação. Configure no passo 6.
+## Setup
 
-## Arquivos
+1. Settings > Devices & services > Add integration > **Weekly Allowance**.
+2. Enter the child's name and the full weekly amount.
+3. Open the integration and press **Configure**:
+   * **Settings**: amount, closing day and time, daily reminder, phones to notify (pick the `notify.mobile_app_*` services).
+   * **Add a task**: name and the days it applies.
+   * **Remove tasks**.
+4. Press the **Generate today's tasks** button on the child's device page, so today's tasks show up right away.
 
-* `packages/mesada.yaml`: helpers, scripts, sensor e automações
-* `dashboard/mesada.yaml`: painel com as abas Semana, Configurar e Histórico
+## Entities (per child)
+
+| Entity | What it is |
+|---|---|
+| `todo` Week | Tasks of the current week. Check and uncheck them here. |
+| `todo` History | One item per closed week, newest first. |
+| `sensor` Current amount | Amount earned so far, with `done`, `possible` and `full_amount` attributes. |
+| `sensor` Total paid | Sum of all closed weeks. |
+| `button` Close week (paid) | Records the payment and clears the week. |
+| `button` Generate today's tasks | Adds today's tasks now, without duplicates. |
+
+The Week list also shows up in the built in **To do lists** panel, so no dashboard is required. An optional example is in `dashboard/example.yaml`.
+
+## Behavior worth knowing
+
+* **Nothing is cleared until someone presses Paid.** If nobody does, the week keeps accumulating until it is closed, from the notification or from the button.
+* **Closed late?** The calculation uses everything in the week list. The amount never goes above the full amount.
+* **Both parents pressed Paid?** The second press does nothing, because the week is already empty.
+* **Home Assistant was off at midnight?** The day's tasks are generated when it starts again, without duplicates.
+* **Task added or removed mid week?** New tasks apply from the next day (or right away with the button). Items already generated are kept.
+
+## Development
+
+```bash
+pip install -r requirements_test.txt
+pytest
+```
+
+CI runs the HACS validation, hassfest and the tests on every pull request.

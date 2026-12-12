@@ -1,0 +1,37 @@
+# Optional dashboard example for one child.
+# Replace CHILD in the entity ids with the ones on the child's device page
+# (Settings > Devices & services > Weekly Allowance > the child).
+# Create a dashboard, open Edit > Raw configuration editor and paste this file.
+
+title: Allowance
+views:
+  - title: Week
+    path: week
+    icon: mdi:calendar-week
+    cards:
+      - type: tile
+        entity: sensor.CHILD_current_amount
+      - type: markdown
+        content: >
+          **{{ state_attr('sensor.CHILD_current_amount', 'done') }}** of
+          **{{ state_attr('sensor.CHILD_current_amount', 'possible') }}** tasks done.
+      - type: todo-list
+        entity: todo.CHILD_week
+      - type: button
+        entity: button.CHILD_close_week_paid
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.CHILD_close_week_paid
+          confirmation:
+            text: Record the payment and clear the week?
+
+  - title: History
+    path: history
+    icon: mdi:history
+    cards:
+      - type: tile
+        entity: sensor.CHILD_total_paid
+      - type: todo-list
+        entity: todo.CHILD_history
