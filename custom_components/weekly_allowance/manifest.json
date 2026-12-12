@@ -1,0 +1,13 @@
+{
+  "domain": "weekly_allowance",
+  "name": "Weekly Allowance",
+  "codeowners": ["@dfelizetti"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/dfelizetti/ha-weekly-allowance",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/dfelizetti/ha-weekly-allowance/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

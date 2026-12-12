@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add a child",
+        "data": {
+          "child_name": "Child name",
+          "weekly_amount": "Full weekly amount"
+        },
+        "data_description": {
+          "weekly_amount": "Paid when every task of the week is done. Partial weeks are proportional, rounded up to the next 0.50."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Weekly allowance",
+        "menu_options": {
+          "settings": "Settings",
+          "add_task": "Add a task",
+          "remove_task": "Remove tasks"
+        }
+      },
+      "settings": {
+        "title": "Settings",
+        "data": {
+          "weekly_amount": "Full weekly amount",
+          "closing_weekday": "Closing day",
+          "closing_time": "Closing time",
+          "reminder_enabled": "Daily reminder of pending tasks",
+          "reminder_time": "Reminder time",
+          "notify_services": "Notify these services"
+        },
+        "data_description": {
+          "notify_services": "Usually the mobile_app services of each parent's phone."
+        }
+      },
+      "add_task": {
+        "title": "Add a task",
+        "description": "The task shows up in the week list from the next day. Press \"Generate today's tasks\" to add it right away.",
+        "data": {
+          "name": "Task",
+          "days": "Days"
+        }
+      },
+      "remove_task": {
+        "title": "Remove tasks",
+        "description": "Items already generated this week are kept.",
+        "data": {
+          "tasks": "Tasks to remove"
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Enter a task name.",
+      "no_days": "Pick at least one day."
+    },
+    "abort": {
+      "no_tasks": "There are no tasks to remove."
+    }
+  },
+  "selector": {
+    "weekday": {
+      "options": {
+        "0": "Monday",
+        "1": "Tuesday",
+        "2": "Wednesday",
+        "3": "Thursday",
+        "4": "Friday",
+        "5": "Saturday",
+        "6": "Sunday"
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "close_week": { "name": "Close week (paid)" },
+      "generate_today": { "name": "Generate today's tasks" }
+    },
+    "sensor": {
+      "current_amount": { "name": "Current amount" },
+      "total_paid": { "name": "Total paid" }
+    },
+    "todo": {
+      "week": { "name": "Week" },
+      "history": { "name": "History" }
+    }
+  }
+}

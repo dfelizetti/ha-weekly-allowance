@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Adicionar criança",
+        "data": {
+          "child_name": "Nome da criança",
+          "weekly_amount": "Valor cheio da semana"
+        },
+        "data_description": {
+          "weekly_amount": "Pago quando todas as tarefas da semana são feitas. Semanas parciais são proporcionais, arredondadas para cima em 0,50."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mesada semanal",
+        "menu_options": {
+          "settings": "Configurações",
+          "add_task": "Adicionar tarefa",
+          "remove_task": "Remover tarefas"
+        }
+      },
+      "settings": {
+        "title": "Configurações",
+        "data": {
+          "weekly_amount": "Valor cheio da semana",
+          "closing_weekday": "Dia do fechamento",
+          "closing_time": "Hora do fechamento",
+          "reminder_enabled": "Lembrete diário de tarefas pendentes",
+          "reminder_time": "Hora do lembrete",
+          "notify_services": "Notificar estes serviços"
+        },
+        "data_description": {
+          "notify_services": "Normalmente os serviços mobile_app do celular de cada um."
+        }
+      },
+      "add_task": {
+        "title": "Adicionar tarefa",
+        "description": "A tarefa entra na lista da semana a partir do dia seguinte. Toque em \"Gerar tarefas de hoje\" para incluir na hora.",
+        "data": {
+          "name": "Tarefa",
+          "days": "Dias"
+        }
+      },
+      "remove_task": {
+        "title": "Remover tarefas",
+        "description": "Os itens já gerados nesta semana continuam valendo.",
+        "data": {
+          "tasks": "Tarefas para remover"
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Informe o nome da tarefa.",
+      "no_days": "Escolha pelo menos um dia."
+    },
+    "abort": {
+      "no_tasks": "Não há tarefas para remover."
+    }
+  },
+  "selector": {
+    "weekday": {
+      "options": {
+        "0": "Segunda",
+        "1": "Terça",
+        "2": "Quarta",
+        "3": "Quinta",
+        "4": "Sexta",
+        "5": "Sábado",
+        "6": "Domingo"
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "close_week": { "name": "Fechar semana (pago)" },
+      "generate_today": { "name": "Gerar tarefas de hoje" }
+    },
+    "sensor": {
+      "current_amount": { "name": "Valor até agora" },
+      "total_paid": { "name": "Total pago" }
+    },
+    "todo": {
+      "week": { "name": "Semana" },
+      "history": { "name": "Histórico" }
+    }
+  }
+}
