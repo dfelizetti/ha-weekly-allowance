@@ -148,7 +148,8 @@ async def test_closing_notification_and_pay_action(hass: HomeAssistant, freezer:
     async_fire_time_changed(hass)
     await hass.async_block_till_done()
 
-    closing = notify_calls[-1].data
+    # Jumping to 19:00 also fires the 18:00 reminder, in no fixed order, so pick the closing call.
+    closing = next(call.data for call in notify_calls if "actions" in call.data.get("data", {}))
     assert "1 of 2 tasks done" in closing["message"]
     actions = closing["data"]["actions"]
     pay_action = actions[0]["action"]
